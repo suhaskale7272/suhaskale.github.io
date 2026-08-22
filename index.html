@@ -1,69 +1,509 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <title>Suhas Kale | Data Analyst Portfolio</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-            background-color: #f8f9fa;
-            color: #212529;
-        }
-        h1 { font-size: 36px; }
-        h2 { margin-top: 40px; }
-        a { color: #0d6efd; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .section { margin-bottom: 30px; }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Suhas Kale — Risk Data Analyst & Forensic Services Professional</title>
+<meta name="description" content="Suhas Kale — Risk Data Analyst specializing in forensic due diligence, compliance automation, and interactive business intelligence at KPMG India." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: '#0F172A',
+          navydeep: '#0B1120',
+          panel: '#111C33',
+          offwhite: '#F8FAFC',
+          emerald: { DEFAULT: '#10B981', dim: '#0D9668' },
+          cobalt: { DEFAULT: '#2563EB', dim: '#1D4ED8' },
+          slate: {
+            450: '#8593AD'
+          }
+        },
+        fontFamily: {
+          display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          body: ['Roboto', 'sans-serif'],
+          mono: ['"Roboto Mono"', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    --grid-line: rgba(248, 250, 252, 0.06);
+  }
+  html { background: #0F172A; }
+  body {
+    background-color: #0F172A;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  ::selection { background: #10B981; color: #0B1120; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  /* Gradient border cards */
+  .grad-card {
+    position: relative;
+    border-radius: 4px;
+    background: #111C33;
+  }
+  .grad-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.5), rgba(37,99,235,0.15) 40%, rgba(248,250,252,0.06) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: background 0.3s ease;
+  }
+  .grad-card:hover::before {
+    background: linear-gradient(135deg, rgba(16,185,129,0.9), rgba(37,99,235,0.5) 60%, rgba(248,250,252,0.1) 100%);
+  }
+
+  .eyebrow {
+    font-family: 'Roboto Mono', monospace;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+  }
+
+  .badge {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0%;
+    height: 1px;
+    background: #10B981;
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  .timeline-rail {
+    background: linear-gradient(to bottom, #10B981, #2563EB 70%, transparent);
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #nodeCanvas { display: block; }
+
+  input:focus, textarea:focus, button:focus-visible, a:focus-visible {
+    outline: 2px solid #10B981;
+    outline-offset: 2px;
+  }
+
+  .metric-num {
+    font-variant-numeric: tabular-nums;
+  }
+</style>
 </head>
-<body>
+<body class="font-body text-offwhite antialiased selection:bg-emerald">
 
-<h1>Suhas Kale</h1>
-<p><strong>Data Analyst</strong> | Excel | SQL | Python | Power BI</p>
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-navydeep/80 backdrop-blur-md">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+    <a href="#home" class="font-display font-extrabold text-lg tracking-tight flex items-center gap-2">
+      <span class="w-7 h-7 rounded-[3px] bg-gradient-to-br from-emerald to-cobalt flex items-center justify-center text-[11px] font-mono text-navydeep">SK</span>
+      <span class="hidden sm:inline">Suhas Kale</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-mono text-[13px] tracking-wide text-slate-300">
+      <a href="#home" class="nav-link hover:text-offwhite transition-colors">Home</a>
+      <a href="#expertise" class="nav-link hover:text-offwhite transition-colors">Expertise</a>
+      <a href="#experience" class="nav-link hover:text-offwhite transition-colors">Experience</a>
+      <a href="#projects" class="nav-link hover:text-offwhite transition-colors">Projects</a>
+      <a href="#certifications" class="nav-link hover:text-offwhite transition-colors">Certifications</a>
+      <a href="#contact" class="nav-link hover:text-offwhite transition-colors">Contact</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn profile" class="text-slate-400 hover:text-emerald transition-colors">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.11 20.45H3.56V9h3.55z"/></svg>
+      </a>
+      <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub profile" class="text-slate-400 hover:text-emerald transition-colors">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.66.5 12.03c0 5.1 3.29 9.42 7.86 10.95.57.1.79-.25.79-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.64 1.59.24 2.77.12 3.06.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.02 2.79-.02 3.17 0 .3.21.66.8.55A10.53 10.53 0 0 0 23.5 12.03C23.5 5.66 18.35.5 12 .5z"/></svg>
+      </a>
+    </div>
+  </nav>
+</header>
 
-<div class="section">
-    <p>
-        Fresher Data Analyst with hands-on experience in data cleaning,
-        analysis, and dashboarding. Strong interest in business analytics,
-        operations, and reporting roles.
+<!-- HERO -->
+<section id="home" class="relative pt-40 pb-28 lg:pt-48 lg:pb-36 overflow-hidden border-b border-white/5">
+  <canvas id="nodeCanvas" class="absolute inset-0 w-full h-full opacity-70 pointer-events-none"></canvas>
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-navy/40 to-navy pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
+    <p class="eyebrow text-emerald uppercase mb-5">Risk Data Analyst · Forensic Services · KPMG India</p>
+    <h1 class="font-display font-extrabold text-[2.4rem] leading-[1.08] sm:text-5xl lg:text-6xl max-w-4xl tracking-tight">
+      Mitigating Risk. <span class="text-emerald">Uncovering</span> Trends. <span class="text-cobalt">Delivering</span> Certainty.
+    </h1>
+    <p class="mt-6 max-w-2xl text-slate-300 text-base lg:text-lg leading-relaxed">
+      Risk Data Analyst specializing in forensic due diligence, compliance automation, and interactive business intelligence. Translating complex datasets into actionable risk insights at KPMG India.
     </p>
-</div>
+    <div class="mt-9 flex flex-wrap gap-4">
+      <a href="#projects" class="px-6 py-3 rounded-[3px] bg-emerald text-navydeep font-display font-semibold text-sm hover:bg-emerald-dim transition-colors">
+        Explore My Work
+      </a>
+      <a href="#contact" class="px-6 py-3 rounded-[3px] border border-white/15 text-offwhite font-display font-semibold text-sm hover:border-cobalt hover:text-cobalt transition-colors">
+        Get In Touch
+      </a>
+    </div>
+  </div>
+</section>
 
-<div class="section">
-    <h2>Projects</h2>
-    <ul>
-        <li>
-            <strong>Sales Performance Analysis</strong><br>
-            Excel & Power BI dashboard analyzing revenue, growth, and KPIs.
-            <br><em>(Coming soon)</em>
-        </li>
-        <li>
-            <strong>Operations & MIS Reporting</strong><br>
-            SQL-based reporting and KPI tracking for operations teams.
-            <br><em>(Coming soon)</em>
-        </li>
-        <li>
-            <strong>Customer & Marketing Analysis</strong><br>
-            Python EDA and insights on customer behavior.
-            <br><em>(Coming soon)</em>
-        </li>
-        <li>
-            <strong>Air Quality Index Monitoring & Prediction</strong><br>
-            IoT + ML project for AQI monitoring and forecasting.
-        </li>
-    </ul>
-</div>
+<!-- METRIC BANNER -->
+<section class="border-b border-white/5 bg-navydeep">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/5">
+    <div class="fade-up py-6 sm:py-0 sm:px-8 first:pl-0">
+      <p class="metric-num font-display font-extrabold text-4xl lg:text-5xl text-emerald">40+</p>
+      <p class="mt-2 text-sm text-slate-400 font-mono">Weekly Forensic Due Diligence Reviews</p>
+    </div>
+    <div class="fade-up py-6 sm:py-0 sm:px-8">
+      <p class="metric-num font-display font-extrabold text-4xl lg:text-5xl text-cobalt">300+</p>
+      <p class="mt-2 text-sm text-slate-400 font-mono">Monthly Database Records Evaluated</p>
+    </div>
+    <div class="fade-up py-6 sm:py-0 sm:px-8">
+      <p class="metric-num font-display font-extrabold text-4xl lg:text-5xl text-emerald">82%</p>
+      <p class="mt-2 text-sm text-slate-400 font-mono">ML Prediction Accuracy — Cloud Data Project</p>
+    </div>
+  </div>
+</section>
 
-<div class="section">
-    <h2>Contact</h2>
-    <p>
-        LinkedIn: <a href="https://www.linkedin.com/in/suhas-kale-234543251/" target="_blank">View Profile</a><br>
-        GitHub: <a href="https://github.com/suhaskale7272" target="_blank">GitHub Profile</a><br>
-        Email: suhasmkale02@gmail.com
-    </p>
-</div>
+<!-- EXPERTISE -->
+<section id="expertise" class="py-24 lg:py-32 border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <p class="eyebrow text-cobalt uppercase mb-3">What I Work With</p>
+    <h2 class="font-display font-bold text-3xl lg:text-4xl mb-14 max-w-2xl">Expertise &amp; Technical Stack</h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Technical -->
+      <div class="grad-card p-8">
+        <div class="flex items-center gap-3 mb-6">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/><circle cx="19" cy="18" r="1.6"/></svg>
+          <h3 class="font-display font-semibold text-lg">Technical Stack</h3>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="badge px-3 py-1.5 rounded-[3px] border border-cobalt/40 text-cobalt bg-cobalt/5">Python</span>
+          <span class="badge px-3 py-1.5 rounded-[3px] border border-cobalt/40 text-cobalt bg-cobalt/5">SQL</span>
+          <span class="badge px-3 py-1.5 rounded-[3px] border border-cobalt/40 text-cobalt bg-cobalt/5">Power BI</span>
+          <span class="badge px-3 py-1.5 rounded-[3px] border border-cobalt/40 text-cobalt bg-cobalt/5">Advanced Excel</span>
+          <span class="badge px-3 py-1.5 rounded-[3px] border border-cobalt/40 text-cobalt bg-cobalt/5">EDA</span>
+          <span class="badge px-3 py-1.5 rounded-[3px] border border-cobalt/40 text-cobalt bg-cobalt/5">ETL Pipelines</span>
+        </div>
+      </div>
+
+      <!-- Compliance -->
+      <div class="grad-card p-8">
+        <div class="flex items-center gap-3 mb-6">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.5"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3 class="font-display font-semibold text-lg">Compliance &amp; Risk</h3>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="badge px-3 py-1.5 rounded-[3px] border border-emerald/40 text-emerald bg-emerald/5">Forensic Due Diligence (CDD/EDD)</span>
+          <span class="badge px-3 py-1.5 rounded-[3px] border border-emerald/40 text-emerald bg-emerald/5">Risk Assessment</span>
+          <span class="badge px-3 py-1.5 rounded-[3px] border border-emerald/40 text-emerald bg-emerald/5">AML/KYC Concepts</span>
+          <span class="badge px-3 py-1.5 rounded-[3px] border border-emerald/40 text-emerald bg-emerald/5">Investigative Research</span>
+          <span class="badge px-3 py-1.5 rounded-[3px] border border-emerald/40 text-emerald bg-emerald/5">Regulatory Compliance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="py-24 lg:py-32 border-b border-white/5 bg-navydeep">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <p class="eyebrow text-emerald uppercase mb-3">Career Path</p>
+    <h2 class="font-display font-bold text-3xl lg:text-4xl mb-16 max-w-2xl">Professional Experience</h2>
+
+    <div class="relative pl-8">
+      <div class="absolute left-[3px] top-1 bottom-1 w-[2px] timeline-rail"></div>
+
+      <!-- KPMG -->
+      <div class="fade-up relative mb-16">
+        <span class="absolute -left-8 top-1.5 w-[9px] h-[9px] rounded-full bg-emerald ring-4 ring-emerald/15"></span>
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+          <h3 class="font-display font-semibold text-xl">Analyst — Risk Advisory, Forensic Services</h3>
+          <span class="font-mono text-xs text-slate-500">Feb 2026 – Present</span>
+        </div>
+        <p class="text-sm text-cobalt font-mono mb-4">KPMG India, Pune</p>
+        <ul class="space-y-2.5 text-slate-300 text-sm leading-relaxed max-w-3xl">
+          <li class="flex gap-3"><span class="text-emerald mt-1">▸</span>Conducted 40+ due diligence reviews per week, analyzing documents and validating entity information across employment, education, and criminal record verifications.</li>
+          <li class="flex gap-3"><span class="text-emerald mt-1">▸</span>Evaluated 300+ records monthly across multiple databases, assessing compliance concerns and generating risk-flagged reports.</li>
+          <li class="flex gap-3"><span class="text-emerald mt-1">▸</span>Maintained 100% SLA adherence, resolving verification discrepancies through internal and external stakeholder coordination.</li>
+          <li class="flex gap-3"><span class="text-emerald mt-1">▸</span>Produced detailed compliance reports documenting risk classifications, directly supporting senior risk advisory decision-making.</li>
+        </ul>
+      </div>
+
+      <!-- Novarties -->
+      <div class="fade-up relative">
+        <span class="absolute -left-8 top-1.5 w-[9px] h-[9px] rounded-full bg-cobalt ring-4 ring-cobalt/15"></span>
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+          <h3 class="font-display font-semibold text-xl">Data Analytics Intern</h3>
+          <span class="font-mono text-xs text-slate-500">Jul 2025 – Dec 2025</span>
+        </div>
+        <p class="text-sm text-cobalt font-mono mb-4">Novarties Tech System, Pune — B2B Tech Startup</p>
+        <ul class="space-y-2.5 text-slate-300 text-sm leading-relaxed max-w-3xl">
+          <li class="flex gap-3"><span class="text-cobalt mt-1">▸</span>Built 5+ interactive Power BI dashboards to monitor KPIs, replacing manual Excel reporting across 3 business functions.</li>
+          <li class="flex gap-3"><span class="text-cobalt mt-1">▸</span>Designed and executed ETL pipelines to extract and transform large datasets, improving data quality.</li>
+          <li class="flex gap-3"><span class="text-cobalt mt-1">▸</span>Cleaned and analyzed internal datasets using Python (pandas, matplotlib) and SQL, uncovering trends for stakeholders.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-24 lg:py-32 border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <p class="eyebrow text-cobalt uppercase mb-3">Selected Work</p>
+    <h2 class="font-display font-bold text-3xl lg:text-4xl mb-14 max-w-2xl">Featured Interactive Projects</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Project 1 -->
+      <div class="grad-card p-8 flex flex-col fade-up">
+        <p class="font-mono text-xs text-emerald mb-3">DEC 2025</p>
+        <h3 class="font-display font-semibold text-xl mb-3">Job Search Analysis Dashboard</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mb-5">Analyzed 400+ job applications using Excel and Power BI to identify factors influencing interview callback rates. Built ETL workflows and interactive dashboards that drove a 20% improvement in interview callback rates.</p>
+        <div class="flex flex-wrap gap-2 mb-6">
+          <span class="badge px-2.5 py-1 rounded-[3px] bg-white/5 text-slate-300">Excel</span>
+          <span class="badge px-2.5 py-1 rounded-[3px] bg-white/5 text-slate-300">Power BI</span>
+          <span class="badge px-2.5 py-1 rounded-[3px] bg-white/5 text-slate-300">ETL Workflows</span>
+        </div>
+        <div class="mt-auto flex items-center justify-between">
+          <span class="font-display font-bold text-2xl text-emerald">+20%</span>
+          <a href="https://github.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs font-mono px-3 py-2 rounded-[3px] border border-white/15 hover:border-emerald hover:text-emerald transition-colors">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.66.5 12.03c0 5.1 3.29 9.42 7.86 10.95.57.1.79-.25.79-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.64 1.59.24 2.77.12 3.06.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.02 2.79-.02 3.17 0 .3.21.66.8.55A10.53 10.53 0 0 0 23.5 12.03C23.5 5.66 18.35.5 12 .5z"/></svg>
+            View Repository
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="grad-card p-8 flex flex-col fade-up">
+        <p class="font-mono text-xs text-cobalt mb-3">MAR – JUN 2025</p>
+        <h3 class="font-display font-semibold text-xl mb-3">IoT Air Quality Monitoring &amp; Analytics</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mb-5">Final-year IoT project using ESP8266 with real-time cloud analytics via ThingSpeak. Applied machine learning models achieving 82% prediction accuracy on air quality classification, with automated alert triggers.</p>
+        <div class="flex flex-wrap gap-2 mb-6">
+          <span class="badge px-2.5 py-1 rounded-[3px] bg-white/5 text-slate-300">ESP8266</span>
+          <span class="badge px-2.5 py-1 rounded-[3px] bg-white/5 text-slate-300">ThingSpeak Cloud</span>
+          <span class="badge px-2.5 py-1 rounded-[3px] bg-white/5 text-slate-300">Machine Learning</span>
+        </div>
+        <div class="mt-auto flex items-center justify-between">
+          <span class="font-display font-bold text-2xl text-cobalt">82%</span>
+          <a href="https://github.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs font-mono px-3 py-2 rounded-[3px] border border-white/15 hover:border-cobalt hover:text-cobalt transition-colors">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.66.5 12.03c0 5.1 3.29 9.42 7.86 10.95.57.1.79-.25.79-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.64 1.59.24 2.77.12 3.06.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.02 2.79-.02 3.17 0 .3.21.66.8.55A10.53 10.53 0 0 0 23.5 12.03C23.5 5.66 18.35.5 12 .5z"/></svg>
+            View Repository
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="py-24 lg:py-32 border-b border-white/5 bg-navydeep">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <p class="eyebrow text-emerald uppercase mb-3">Credentials</p>
+    <h2 class="font-display font-bold text-3xl lg:text-4xl mb-14 max-w-2xl">Certifications &amp; Education</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="grad-card p-7 fade-up">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.5" class="mb-4"><path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2z"/><path d="M9 12l2 2 4-4"/></svg>
+        <p class="font-mono text-xs text-slate-500 mb-2">MAY – JUN 2025</p>
+        <h3 class="font-display font-semibold text-base mb-1">Google Data Analytics Certificate</h3>
+        <p class="text-sm text-slate-400">Coursera</p>
+      </div>
+      <div class="grad-card p-7 fade-up">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5" class="mb-4"><path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2z"/><path d="M9 12l2 2 4-4"/></svg>
+        <p class="font-mono text-xs text-slate-500 mb-2">JAN – MAY 2025</p>
+        <h3 class="font-display font-semibold text-base mb-1">Data Analytics Certification</h3>
+        <p class="text-sm text-slate-400">UV Technocrats, Pune</p>
+      </div>
+      <div class="grad-card p-7 fade-up">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.5" class="mb-4"><path d="M3 10l9-6 9 6-9 6-9-6z"/><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/></svg>
+        <p class="font-mono text-xs text-slate-500 mb-2">SEP 2022 – NOV 2025</p>
+        <h3 class="font-display font-semibold text-base mb-1">Bachelor of Computer Applications</h3>
+        <p class="text-sm text-slate-400">Presidency University, Bengaluru · CGPA 7.30</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact" class="py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+      <div class="lg:col-span-2">
+        <p class="eyebrow text-cobalt uppercase mb-3">Let's Connect</p>
+        <h2 class="font-display font-bold text-3xl lg:text-4xl mb-6">Get In Touch</h2>
+        <p class="text-slate-300 text-sm leading-relaxed mb-8 max-w-sm">Open to Risk Data Analyst, Data Analyst, and Fraud Analyst roles across BFSI, consulting, and compliance-driven industries.</p>
+
+        <div class="space-y-4 text-sm">
+          <a href="mailto:suhaskale@outlook.in" class="flex items-center gap-3 text-slate-300 hover:text-emerald transition-colors">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg>
+            suhaskale@outlook.in
+          </a>
+          <div class="flex items-center gap-3 text-slate-300">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
+            Pune, Maharashtra, India
+          </div>
+          <div class="flex items-center gap-3 text-slate-300">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L7.9 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.3z"/></svg>
+            +91 940 551 7252
+          </div>
+        </div>
+      </div>
+
+      <form class="lg:col-span-3 grad-card p-8" onsubmit="event.preventDefault(); this.reset(); document.getElementById('formNote').classList.remove('hidden');">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="sm:col-span-1">
+            <label for="name" class="block text-xs font-mono text-slate-400 mb-2">Name</label>
+            <input id="name" name="name" type="text" required class="w-full bg-navydeep border border-white/10 rounded-[3px] px-4 py-3 text-sm text-offwhite placeholder-slate-500 focus:border-emerald transition-colors" placeholder="Your full name" />
+          </div>
+          <div class="sm:col-span-1">
+            <label for="email" class="block text-xs font-mono text-slate-400 mb-2">Email</label>
+            <input id="email" name="email" type="email" required class="w-full bg-navydeep border border-white/10 rounded-[3px] px-4 py-3 text-sm text-offwhite placeholder-slate-500 focus:border-emerald transition-colors" placeholder="you@company.com" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="message" class="block text-xs font-mono text-slate-400 mb-2">Message</label>
+            <textarea id="message" name="message" rows="4" required class="w-full bg-navydeep border border-white/10 rounded-[3px] px-4 py-3 text-sm text-offwhite placeholder-slate-500 focus:border-emerald transition-colors resize-none" placeholder="Tell me about the role or opportunity..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="mt-6 w-full sm:w-auto px-7 py-3 rounded-[3px] bg-emerald text-navydeep font-display font-semibold text-sm hover:bg-emerald-dim transition-colors">
+          Send Message
+        </button>
+        <p id="formNote" class="hidden mt-4 text-xs font-mono text-emerald">Message ready — thanks for reaching out. I'll reply soon.</p>
+      </form>
+    </div>
+
+    <div class="mt-20 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+      <p>&copy; 2026 Suhas Kale. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="hover:text-emerald transition-colors">LinkedIn</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="hover:text-emerald transition-colors">GitHub</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Node network animation — risk-graph motif for the hero
+  (function () {
+    const canvas = document.getElementById('nodeCanvas');
+    const ctx = canvas.getContext('2d');
+    const heroSection = canvas.closest('section');
+    let w, h, nodes, animId;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resize() {
+      w = canvas.width = heroSection.offsetWidth;
+      h = canvas.height = heroSection.offsetHeight;
+    }
+
+    function initNodes() {
+      const count = w < 640 ? 22 : 42;
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.6 + 1,
+      }));
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, w, h);
+      const maxDist = w < 640 ? 110 : 150;
+
+      for (const n of nodes) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+      }
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDist) {
+            const alpha = (1 - dist / maxDist) * 0.35;
+            ctx.strokeStyle = `rgba(16,185,129,${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (const n of nodes) {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(37,99,235,0.85)';
+        ctx.fill();
+      }
+
+      if (!prefersReduced) animId = requestAnimationFrame(step);
+    }
+
+    resize();
+    initNodes();
+    step();
+
+    window.addEventListener('resize', () => {
+      resize();
+      initNodes();
+    });
+  })();
+
+  // Fade-up on scroll
+  (function () {
+    const items = document.querySelectorAll('.fade-up');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach((i) => io.observe(i));
+  })();
+</script>
 
 </body>
 </html>
-
